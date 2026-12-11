@@ -1,0 +1,295 @@
+/* =====================================================================
+   ESTILOS DE LA TABLA PERIÓDICA - estilos.css
+   Aquí se cambian los COLORES, TAMAÑOS y el DISEÑO de la página.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   ESTILOS GENERALES DE LA PÁGINA
+   --------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #1e2235;   /* <-- CAMBIA AQUÍ el color de fondo de la página */
+    color: #ffffff;              /* <-- CAMBIA AQUÍ el color del texto general */
+    padding: 20px;
+}
+
+/* ---------------------------------------------------------------------
+   ENCABEZADO (título y subtítulo)
+   --------------------------------------------------------------------- */
+.encabezado {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.encabezado h1 {
+    font-size: 2rem;
+    color: #ffd166;              /* <-- CAMBIA AQUÍ el color del título */
+}
+
+.encabezado p {
+    color: #b8bdd6;              /* <-- CAMBIA AQUÍ el color del subtítulo */
+}
+
+/* ---------------------------------------------------------------------
+   CONTENEDOR DE LA TABLA
+   Usa CSS Grid: 18 columnas (grupos) y 10 filas
+   (7 periodos + 1 separador + lantánidos + actínidos).
+   --------------------------------------------------------------------- */
+.tabla {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(48px, 1fr)); /* 18 columnas iguales */
+    grid-auto-rows: 62px;        /* <-- CAMBIA AQUÍ la altura de cada casilla */
+    gap: 4px;                    /* espacio entre casillas */
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;            /* permite desplazar en pantallas pequeñas */
+}
+
+/* ---------------------------------------------------------------------
+   CASILLA DE CADA ELEMENTO
+   --------------------------------------------------------------------- */
+.elemento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: #1e2235;              /* <-- CAMBIA AQUÍ el color del texto dentro de las casillas */
+    cursor: pointer;             /* muestra la manita al pasar el mouse */
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* Efecto al pasar el mouse encima de un elemento */
+.elemento:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 12px #ffffff; /* <-- CAMBIA AQUÍ el color del brillo al pasar el mouse */
+    z-index: 2;
+}
+
+/* Número atómico (esquina superior izquierda) */
+.elemento .numero {
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    font-size: 0.65rem;
+}
+
+/* Símbolo químico (grande, al centro) */
+.elemento .simbolo {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Nombre del elemento (abajo, pequeño) */
+.elemento .nombre {
+    font-size: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 95%;
+    text-overflow: ellipsis;
+}
+
+/* Casillas "57-71" y "89-103" que señalan a los lantánidos y actínidos */
+.marcador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    color: #1e2235;
+    opacity: 0.7;
+}
+
+/* Espacio vacío entre la tabla principal y los lantánidos/actínidos */
+.separador {
+    height: 10px;
+}
+
+/* =====================================================================
+   COLORES DE CADA CATEGORÍA (CLASIFICACIÓN)
+   *** CAMBIA AQUÍ LOS COLORES DE LOS GRUPOS DE ELEMENTOS ***
+
+   - Cada línea es UNA clasificación. Si cambias el color de una línea,
+     SOLO cambian los elementos de esa clasificación; las demás quedan igual.
+   - Al cambiarlo, se actualiza automáticamente en 3 lugares:
+       1) las casillas de la tabla
+       2) el cuadrito de la leyenda
+       3) la casilla grande de la ventana al dar click
+   - El color va en formato hexadecimal (#rrggbb). Ejemplo: #ff0000 = rojo.
+     También puedes poner nombres en inglés: red, blue, green, orange...
+   ===================================================================== */
+
+/* Metales alcalinos: Li, Na, K, Rb, Cs, Fr */
+.alcalino       { background-color: #ff6b6b; } 
+
+/* Metales alcalinotérreos: Be, Mg, Ca, Sr, Ba, Ra */
+.alcalinoterreo { background-color: #ffa94d; } 
+
+/* Metales de transición: el bloque del centro (Fe, Cu, Au, Ag...) */
+.transicion     { background-color: #ffd43b; } 
+
+/* Metales del bloque p: Al, Ga, In, Sn, Tl, Pb, Bi, Po */
+.postransicion  { background-color: #a9e34b; } 
+
+/* Metaloides: B, Si, Ge, As, Sb, Te */
+.metaloide      { background-color: #63e6be; } 
+/* No metales: H, C, N, O, P, S, Se */
+.nometal        { background-color: #4dabf7; } 
+
+/* Halógenos: F, Cl, Br, I, At */
+.halogeno       { background-color: #91a7ff; } 
+
+/* Gases nobles: He, Ne, Ar, Kr, Xe, Rn */
+.gasnoble       { background-color: #da77f2; } 
+
+/* Lantánidos: fila de abajo, del 57 al 71 (también pinta la casilla "57-71") */
+.lantanido      { background-color: #f783ac; } 
+
+/* Actínidos: última fila, del 89 al 103 (también pinta la casilla "89-103") */
+.actinido       { background-color: #e599f7; } 
+
+/* Propiedades desconocidas: elementos sintéticos muy pesados (Mt, Ds, Rg, Nh...) */
+.desconocido    { background-color: #adb5bd; } 
+/* ---------------------------------------------------------------------
+   LEYENDA DE COLORES (debajo de la tabla)
+   --------------------------------------------------------------------- */
+.leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    max-width: 1000px;
+    margin: 25px auto;
+    font-size: 0.85rem;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Cuadrito de color de la leyenda */
+.leyenda .cuadro {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* ---------------------------------------------------------------------
+   VENTANA DE DESCRIPCIÓN (MODAL)
+   --------------------------------------------------------------------- */
+
+/* Fondo oscuro que cubre la página cuando se abre la ventana */
+.fondo-modal {
+    display: none;                         /* oculta al inicio; JS la muestra */
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);  /* <-- CAMBIA AQUÍ qué tan oscuro es el fondo */
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Clase que agrega JavaScript para MOSTRAR la ventana */
+.fondo-modal.activo {
+    display: flex;
+}
+
+/* Caja blanca con la información */
+.modal {
+    background-color: #ffffff;   /* <-- CAMBIA AQUÍ el color de fondo de la ventana */
+    color: #1e2235;              /* <-- CAMBIA AQUÍ el color del texto de la ventana */
+    width: 90%;
+    max-width: 380px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    animation: aparecer 0.25s ease;
+}
+
+/* Animación de entrada de la ventana */
+@keyframes aparecer {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Botón X para cerrar */
+.cerrar {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #888888;              /* <-- CAMBIA AQUÍ el color del botón cerrar */
+}
+
+.cerrar:hover {
+    color: #e63946;              /* <-- color del botón cerrar al pasar el mouse */
+}
+
+/* Casilla grande con el símbolo (toma el color de la categoría desde JS) */
+.modal-casilla {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.modal-casilla #modal-numero-chico {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    font-size: 0.9rem;
+}
+
+.modal-simbolo {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.modal h2 {
+    margin-bottom: 15px;
+}
+
+/* Tabla de datos dentro de la ventana */
+.datos {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.datos th,
+.datos td {
+    padding: 8px;
+    border-bottom: 1px solid #dddddd;  /* <-- CAMBIA AQUÍ el color de las líneas de la tabla */
+    text-align: left;
+}
+
+.datos th {
+    color: #555555;              /* <-- CAMBIA AQUÍ el color de los títulos (Número atómico, etc.) */
+}
+
+/* ---------------------------------------------------------------------
+   PIE DE PÁGINA
+   --------------------------------------------------------------------- */
+.pie {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #7c82a3;              /* <-- CAMBIA AQUÍ el color del pie de página */
+    margin-top: 10px;
+}
